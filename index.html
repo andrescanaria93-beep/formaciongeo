@@ -1,0 +1,1296 @@
+import { useState, useEffect } from "react";
+
+const MODULES = [
+  {
+    id: 1,
+    title: "¿Qué es GEO?",
+    subtitle: "Fundamentos y origen",
+    icon: "🧠",
+    color: "#f59e0b",
+    duration: "15 min",
+    sections: [
+      {
+        heading: "El problema que GEO resuelve",
+        body: `Durante 25 años, la estrategia digital fue clara: aparecer en la primera página de Google. Optimizabas keywords, construías backlinks, acelerabas tu sitio — y el tráfico llegaba.
+
+Pero algo cambió. En 2023-2026, millones de personas dejaron de buscar en Google para empezar a PREGUNTAR a ChatGPT, Perplexity, Gemini y Claude. Y cuando alguien le pregunta a una IA "¿cuál es la mejor crema para piel seca bajo $30?", la IA no devuelve una lista de 10 links. Devuelve UNA recomendación directa.
+
+Si tu marca no está en esa respuesta, eres invisible — aunque seas el primero en Google.`,
+      },
+      {
+        heading: "La definición formal",
+        body: `GEO (Generative Engine Optimization) es el proceso de estructurar y optimizar tu contenido digital para que los modelos de lenguaje (LLMs) lo seleccionen, citen y recomienden cuando generan respuestas a preguntas de usuarios.
+
+Fue definido formalmente por investigadores de Princeton en 2023 y en 2026 ya es considerado una disciplina esencial del marketing digital, complementaria al SEO tradicional.
+
+La diferencia central:
+• SEO → te posiciona en una LISTA de resultados
+• GEO → te convierte en LA RESPUESTA`,
+      },
+      {
+        heading: "Los números que lo prueban",
+        body: `Los datos de 2026 son contundentes:
+
+📈 El tráfico referido por IA creció 9x desde enero 2025 (Shopify)
+📦 Los pedidos desde búsquedas IA crecieron 14x en el mismo período
+💰 El ticket promedio de compras vía IA es 30% más alto que desde búsqueda tradicional
+🔍 Google ya perdió el 20% de búsquedas en EE.UU. frente a IA (Search Engine Land)
+⚠️ El 47% de las marcas todavía NO tiene estrategia GEO — ventana abierta
+
+Esto no es una tendencia futura. Es lo que está pasando ahora mismo con tus clientes.`,
+      },
+      {
+        heading: "¿Cómo encaja con lo que ya sabes?",
+        body: `Si vienes del mundo del marketing digital (Meta Ads, CRO, landing pages), GEO es tu próxima capa estratégica. Aquí el mapeo:
+
+• Tu experiencia en CRO → te enseñó a pensar en intención del usuario. GEO también parte de ahí.
+• Tu experiencia en landing pages → te enseñó estructura y claridad. GEO premia exactamente eso.
+• Tu experiencia en Meta Ads → te enseñó a entender audiencias. GEO requiere entender qué preguntan esas audiencias a las IAs.
+
+GEO no reemplaza nada de lo que haces. Lo potencia y te diferencia frente a otros freelancers que todavía no lo conocen.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Cuál es la diferencia principal entre SEO y GEO?",
+        options: [
+          "SEO usa keywords, GEO usa imágenes",
+          "SEO te posiciona en una lista de links, GEO te convierte en la respuesta directa de la IA",
+          "GEO es solo para Google, SEO es para todas las plataformas",
+          "No hay diferencia, son lo mismo con distinto nombre",
+        ],
+        correct: 1,
+      },
+      {
+        q: "¿Qué significa GEO?",
+        options: [
+          "Google Engine Optimization",
+          "Global Ecommerce Optimization",
+          "Generative Engine Optimization",
+          "Generic Engine Organization",
+        ],
+        correct: 2,
+      },
+      {
+        q: "Según datos de Shopify 2026, ¿cuánto más alto es el ticket promedio de compras vía IA vs búsqueda tradicional?",
+        options: ["10% más alto", "20% más alto", "30% más alto", "50% más alto"],
+        correct: 2,
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Cómo piensan los LLMs",
+    subtitle: "La lógica detrás de la IA",
+    icon: "⚙️",
+    color: "#10b981",
+    duration: "20 min",
+    sections: [
+      {
+        heading: "Los motores generativos no son buscadores",
+        body: `Google indexa páginas y las ordena por relevancia. Los motores generativos hacen algo fundamentalmente diferente: SINTETIZAN información de múltiples fuentes para construir una respuesta coherente.
+
+Cuando alguien pregunta a ChatGPT "¿qué suplemento es mejor para el rendimiento deportivo?", el modelo:
+
+1. Recupera fragmentos relevantes de múltiples fuentes (proceso llamado RAG - Retrieval Augmented Generation)
+2. Evalúa cuáles son más confiables y específicos
+3. Sintetiza una respuesta usando entre 5 y 16 fuentes
+4. Cita las que considera más autorizadas
+
+Tu objetivo en GEO: ser una de esas fuentes seleccionadas.`,
+      },
+      {
+        heading: "Qué evalúan los LLMs en tu contenido",
+        body: `Los modelos de lenguaje no evalúan keywords. Evalúan CALIDAD SEMÁNTICA. Estos son los criterios que priorizan:
+
+🎯 CLARIDAD: Cada sección debe responder una pregunta concreta. El modelo extrae pasajes individuales, no páginas completas.
+
+📊 DENSIDAD INFORMATIVA: Cuánta información útil hay por párrafo. Los textos vagos o de relleno son penalizados.
+
+🏛️ AUTORIDAD: ¿El contenido cita fuentes? ¿Tiene datos, estadísticas, experimentos? ¿Hay expertos citados?
+
+🔄 ACTUALIDAD: Contenido de 2024 pierde frente a uno actualizado de 2026 sobre el mismo tema.
+
+🧩 ESTRUCTURA: Headings claros (H2, H3), listas, tablas. La IA puede "seguir" la jerarquía de información.`,
+      },
+      {
+        heading: "El proceso RAG explicado simple",
+        body: `RAG significa Retrieval Augmented Generation (Generación Aumentada por Recuperación). Es el mecanismo que usan ChatGPT con navegación, Perplexity y Google AI Overviews para dar respuestas actuales.
+
+El proceso paso a paso:
+
+1. Usuario pregunta algo → el sistema lanza queries de búsqueda
+2. Recupera los fragmentos más relevantes de múltiples sitios
+3. Los inyecta en el contexto del modelo
+4. El modelo sintetiza y genera una respuesta citando las fuentes
+
+Para GEO, esto significa: tu contenido debe estar estructurado para ser EXTRABLE como fragmentos. No sirve tener un buen texto si la información está enterrada en un mar de párrafos sin estructura.
+
+La pregunta que debes hacerte al escribir: "¿Puede un modelo de IA extraer esta sección como respuesta autónoma a una pregunta?"`,
+      },
+      {
+        heading: "Qué plataformas importan y cuáles priorizan",
+        body: `Cada motor generativo tiene preferencias diferentes:
+
+ChatGPT (con navegación):
+→ Prioriza sitios con alta autoridad de dominio, esquemas estructurados y contenido reciente
+
+Perplexity:
+→ Plataformas comunitarias (Reddit, Quora, foros) representan más del 90% de sus fuentes citadas
+
+Google AI Overviews:
+→ Favorece fuentes ya rankeadas en Google + contenido con schema markup + EEAT alto
+
+Gemini:
+→ Usa mucho menos plataformas comunitarias (~7%). Prefiere contenido editorial y oficial
+
+Claude (Anthropic):
+→ Prioriza autoridad temática profunda y contenido bien estructurado
+
+Conclusión práctica: necesitas presencia en múltiples plataformas. No puedes apostar solo a tu sitio web.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Qué significa RAG?",
+        options: [
+          "Ranking Algorithm Google",
+          "Retrieval Augmented Generation",
+          "Real AI Generation",
+          "Relevance And Growth",
+        ],
+        correct: 1,
+      },
+      {
+        q: "¿Cuántas fuentes cita típicamente un LLM por respuesta?",
+        options: ["1 a 3 fuentes", "5 a 16 fuentes", "20 a 30 fuentes", "Solo 1 fuente"],
+        correct: 1,
+      },
+      {
+        q: "¿Qué plataforma depende más de comunidades como Reddit para sus citaciones?",
+        options: ["Google AI Overviews", "Gemini", "Perplexity", "ChatGPT"],
+        correct: 2,
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "GEO vs SEO",
+    subtitle: "Diferencias y complementariedad",
+    icon: "⚖️",
+    color: "#6366f1",
+    duration: "18 min",
+    sections: [
+      {
+        heading: "No son enemigos — son capas",
+        body: `Una confusión común es pensar que GEO reemplaza al SEO. No es así. Son complementarios y la analogía más útil es:
+
+SEO = los cimientos de la casa
+GEO = los pisos superiores que se construyen sobre esos cimientos
+
+Sin un buen SEO (autoridad de dominio, indexación, velocidad, backlinks), es muy difícil que los LLMs te citen. Los motores generativos suelen priorizar fuentes que ya tienen buena presencia en Google porque asumen que son confiables.
+
+Pero un buen SEO ya no es suficiente. Puedes estar en posición #1 de Google y ser completamente invisible en ChatGPT, Perplexity y Gemini.`,
+      },
+      {
+        heading: "Tabla comparativa completa",
+        body: `Las diferencias clave que debes memorizar:
+
+OBJETIVO
+• SEO: Aparecer en lista de 10 resultados (ranking)
+• GEO: Ser citado dentro de la respuesta (citación)
+
+MÉTRICA PRINCIPAL
+• SEO: Posición en SERP / tráfico orgánico
+• GEO: Share of Model (SoM) / frecuencia de citación
+
+FACTOR #1 DE ÉXITO
+• SEO: Backlinks + autoridad de dominio
+• GEO: Estructura del contenido + autoridad temática
+
+TIEMPO PARA VER RESULTADOS
+• SEO: 3 a 12 meses (generalmente)
+• GEO: 30 a 60 días (los LLMs se actualizan más rápido)
+
+DONDE VIVE LA ESTRATEGIA
+• SEO: Solo en tu sitio web
+• GEO: Tu web + Reddit + reseñas + foros + medios + redes
+
+TIPO DE CONTENIDO PREMIADO
+• SEO: Keywords en posiciones estratégicas
+• GEO: Información densa, estructurada, con datos y citas`,
+      },
+      {
+        heading: "Las nuevas métricas que debes aprender",
+        body: `El mundo GEO usa métricas diferentes. Estas son las más importantes:
+
+📊 SHARE OF MODEL (SoM)
+La métrica estrella. Mide qué porcentaje de las respuestas de IA sobre tu categoría o nicho mencionan tu marca. Si ChatGPT responde "mejores cremas para piel seca" 100 veces y menciona tu marca en 23, tu SoM es 23%.
+
+🔗 AI CITATION FREQUENCY
+Cuántas veces por semana tu dominio es citado como fuente por los principales LLMs. Se puede medir manualmente o con herramientas como Geoptie o AI Brand Monitor.
+
+👁️ AI IMPRESSION SHARE
+De todas las queries relevantes para tu nicho, en qué porcentaje apareces en las respuestas de IA.
+
+📈 ASSISTED AI CONVERSION
+Ventas o leads que empezaron con una consulta de IA aunque la conversión final haya pasado en otro canal.`,
+      },
+      {
+        heading: "¿Cuándo priorizar GEO sobre SEO?",
+        body: `Para tus clientes e-commerce, aquí la regla práctica:
+
+PRIORIZA GEO CUANDO:
+✅ El cliente está en una categoría de producto donde hay muchas comparaciones ("mejor X para Y")
+✅ El ticket promedio del producto es alto (compradores que investigan más antes de comprar)
+✅ La marca tiene poca autoridad de dominio (difícil competir en SEO → GEO es más rápido)
+✅ El nicho tiene mucha competencia en Google (muy caro hacer SEO → GEO diferencia)
+
+PRIORIZA SEO CUANDO:
+⚡ El cliente necesita tráfico inmediato o ya tiene buena base SEO
+⚡ Los productos son de compra impulsiva (la gente no pregunta a la IA, compra directamente)
+⚡ El presupuesto es muy limitado y hay que elegir
+
+LA REALIDAD: Hoy, la estrategia óptima para tus clientes e-commerce medianos en LATAM es SEO + GEO integrados.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Cuál es la métrica principal del GEO?",
+        options: [
+          "Posición en SERP",
+          "Número de backlinks",
+          "Share of Model (SoM)",
+          "Tasa de rebote",
+        ],
+        correct: 2,
+      },
+      {
+        q: "¿Cuánto tiempo suele tomar ver resultados en GEO vs SEO?",
+        options: [
+          "GEO tarda más (6-12 meses) vs SEO (1 mes)",
+          "GEO es más rápido (30-60 días) vs SEO (3-12 meses)",
+          "Ambos tardan lo mismo",
+          "GEO no tiene resultados medibles",
+        ],
+        correct: 1,
+      },
+      {
+        q: "¿Qué es Share of Model (SoM)?",
+        options: [
+          "El precio del modelo de IA por uso",
+          "El porcentaje de respuestas de IA sobre tu categoría que mencionan tu marca",
+          "La velocidad de carga de tu sitio",
+          "El número de backlinks desde sitios de IA",
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Optimización de Contenido",
+    subtitle: "Escribir para ser citado",
+    icon: "✍️",
+    color: "#ec4899",
+    duration: "25 min",
+    sections: [
+      {
+        heading: "El principio fundamental: cada sección debe ser autosuficiente",
+        body: `Los LLMs no leen tu página completa como lo haría un humano. Extraen PASAJES individuales y evalúan si ese pasaje solo puede responder una pregunta específica.
+
+Esto significa que cada sección de tu contenido debe:
+1. Tener un heading que sea una pregunta o afirmación clara
+2. Comenzar con la respuesta directa (no con contexto)
+3. Expandir con detalles y datos
+4. Cerrar con una conclusión accionable
+
+ANTES (no citable):
+"Existen muchos factores que influyen en la elección de un suplemento. Cuando consideramos aspectos como la calidad..."
+
+DESPUÉS (citable por IA):
+"La creatina monohidratada es el suplemento más efectivo para rendimiento de fuerza, con más de 500 estudios respaldándola. La dosis efectiva es 5g diarios..."
+
+¿Ves la diferencia? El segundo pasaje puede ser extraído y usado como respuesta directa.`,
+      },
+      {
+        heading: "EEAT: El marco que rige GEO",
+        body: `EEAT (Experience, Expertise, Authoritativeness, Trustworthiness) es el marco que Google usa para evaluar contenido y que los LLMs han adoptado implícitamente.
+
+EXPERIENCE (Experiencia):
+¿El contenido demuestra que quien lo escribió ha usado el producto o vivido el proceso? Los modelos detectan lenguaje de primera mano vs. lenguaje genérico de relleno.
+→ Para tus clientes: testimonios reales, casos de uso específicos, fotos del producto en uso
+
+EXPERTISE (Expertise):
+¿El contenido muestra conocimiento profundo del tema? Terminología técnica apropiada, precisión en datos, respuestas a preguntas avanzadas.
+→ Para tus clientes: especificaciones detalladas, comparaciones técnicas, guías de uso
+
+AUTHORITATIVENESS (Autoridad):
+¿Otros sitios confiables mencionan o citan a este sitio? ¿Hay autores identificables con credenciales?
+→ Para tus clientes: menciones en medios, reseñas externas, colaboraciones con influencers
+
+TRUSTWORTHINESS (Confianza):
+¿El sitio tiene páginas de política, términos, contacto? ¿SSL? ¿Las afirmaciones están respaldadas por fuentes?
+→ Para tus clientes: políticas claras, datos de empresa, citas a fuentes externas`,
+      },
+      {
+        heading: "Las técnicas concretas que aumentan citaciones +30%",
+        body: `Investigación de Princeton (2023, validada en 2026) identificó las técnicas que más aumentan la probabilidad de ser citado por un LLM:
+
+1. CITAR FUENTES (+40% de visibilidad)
+Agrega referencias a estudios, reportes o estadísticas. "Según el reporte de Shopify 2026..." hace que tu contenido sea más confiable para la IA.
+
+2. INCLUIR ESTADÍSTICAS (+35% de visibilidad)
+Números concretos y específicos. "El 73% de los compradores..." es mucho más citable que "la mayoría de los compradores..."
+
+3. CITAS DE EXPERTOS (+28% de visibilidad)
+Incluir frases atribuidas a personas reconocidas en el sector.
+
+4. TERMINOLOGÍA TÉCNICA PRECISA (+28% de visibilidad)
+Usar el vocabulario correcto del nicho, no lenguaje genérico.
+
+5. CONTENIDO EDUCATIVO DETALLADO (+25% de visibilidad)
+Guías paso a paso, comparaciones, explicaciones "cómo funciona X".
+
+6. ACTUALIZACIÓN FRECUENTE (+20% de visibilidad)
+Agregar "Actualizado: abril 2026" y revisar el contenido regularmente.`,
+      },
+      {
+        heading: "Estructura de página ideal para GEO",
+        body: `Esta es la estructura que debes implementar en las páginas de tus clientes:
+
+H1: Pregunta o afirmación principal del tema
+→ "¿Cuál es la mejor proteína para mujeres en 2026?"
+
+INTRO (2-3 oraciones): Respuesta directa inmediata
+→ "La proteína whey isolate es la mejor opción para mujeres activas porque tiene mayor biodisponibilidad y menor contenido de lactosa..."
+
+H2: Subtema 1 — Sección autosuficiente
+H2: Subtema 2 — Sección autosuficiente
+H2: Subtema 3 — Sección autosuficiente
+
+FAQ SECTION (muy importante para GEO):
+→ Preguntas reales de compradores, respondidas con precisión
+→ Idealmente con FAQ Schema markup
+
+TABLA COMPARATIVA:
+→ Las tablas son altamente citables porque condensan información estructurada
+
+DATOS Y FUENTES:
+→ Al final o integradas en el texto, referencias a estudios o reportes
+
+Esta estructura le da a los LLMs múltiples "puntos de entrada" para extraer fragmentos relevantes.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Qué significa EEAT?",
+        options: [
+          "Efficiency, Engagement, Analytics, Traffic",
+          "Experience, Expertise, Authoritativeness, Trustworthiness",
+          "Ecommerce, Email, Automation, Traffic",
+          "Evolution, Execution, Analysis, Testing",
+        ],
+        correct: 1,
+      },
+      {
+        q: "Según investigación de Princeton, ¿qué técnica aumenta más la visibilidad en IA?",
+        options: [
+          "Usar más keywords",
+          "Poner más imágenes",
+          "Citar fuentes externas",
+          "Hacer el texto más corto",
+        ],
+        correct: 2,
+      },
+      {
+        q: "¿Cómo deben comenzar las secciones de contenido para ser citables por IA?",
+        options: [
+          "Con contexto histórico extenso",
+          "Con la respuesta directa a la pregunta del heading",
+          "Con una pregunta retórica",
+          "Con una lista de beneficios del producto",
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: "Schema y Datos Estructurados",
+    subtitle: "El lenguaje que entiende la IA",
+    icon: "🏗️",
+    color: "#f97316",
+    duration: "22 min",
+    sections: [
+      {
+        heading: "¿Qué es el Schema Markup?",
+        body: `Schema markup es código que agregas a tu sitio web para decirle a los motores de búsqueda (y a los LLMs) exactamente qué tipo de contenido tienen tus páginas.
+
+Es como ponerle etiquetas a la información. Sin schema, un LLM tiene que "adivinar" qué es cada cosa en tu página. Con schema, le dices explícitamente:
+→ "Esto es el precio del producto"
+→ "Esto es una reseña de cliente"
+→ "Esta es una pregunta frecuente y su respuesta"
+
+El formato más usado hoy es JSON-LD, que va en un bloque de script dentro del HTML de tu página. Shopify lo soporta nativamente y se puede personalizar con apps o edición de código.
+
+Para tus clientes e-commerce, schema markup es una de las acciones de mayor impacto inmediato en GEO.`,
+      },
+      {
+        heading: "Los tipos de Schema más importantes para e-commerce",
+        body: `Estos son los schemas que debes implementar primero en tiendas Shopify:
+
+1. PRODUCT SCHEMA (Obligatorio)
+Comunica: nombre, precio, disponibilidad, marca, descripción, SKU, imágenes.
+Los LLMs usan esta información para recomendar productos con datos precisos.
+
+2. REVIEW / AGGREGATE RATING SCHEMA (Muy importante)
+Comunica: calificación promedio, número de reseñas, texto de reseñas.
+Los LLMs PRIORIZAN el contenido generado por usuarios (UGC). Este schema lo hace legible para ellos.
+
+3. FAQ SCHEMA (Muy importante)
+Comunica: preguntas frecuentes y sus respuestas en formato estructurado.
+Es uno de los schemas más citados por IA porque ya viene en formato pregunta-respuesta.
+
+4. BREADCRUMB SCHEMA
+Comunica: la jerarquía de categorías de tu tienda.
+Ayuda a la IA a entender cómo está organizado tu catálogo.
+
+5. ORGANIZATION SCHEMA
+Comunica: datos de la empresa, contacto, redes sociales, logo.
+Construye autoridad de entidad — la IA "conoce" mejor tu marca.`,
+      },
+      {
+        heading: "Ejemplo real: JSON-LD para producto Shopify",
+        body: `Este es un ejemplo simplificado de cómo se ve el código schema para un producto:
+
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Proteína Whey Isolate Premium 1kg",
+  "description": "Proteína whey isolate de alta pureza con 27g de proteína por porción, sin azúcares añadidos. Ideal para recuperación muscular.",
+  "brand": { "@type": "Brand", "name": "NutriMax" },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "247"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "89.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}
+
+Lo importante: este código no lo ve el usuario — solo lo leen los motores de búsqueda y los LLMs. Le comunica todos los datos del producto de forma estructurada y sin ambigüedad.
+
+En Shopify puedes agregar este código en el archivo product.liquid de tu tema, o usando apps como Schema Plus o JSON-LD for SEO.`,
+      },
+      {
+        heading: "FAQ Schema: el más poderoso para GEO",
+        body: `El FAQ Schema merece atención especial porque los LLMs extraen directamente de preguntas y respuestas estructuradas.
+
+¿Por qué funciona tan bien?
+Los modelos de IA están entrenados en formato Q&A. Cuando encuentran contenido ya estructurado como pregunta-respuesta con schema, no tienen que interpretar — simplemente extraen.
+
+Cómo construir buenas FAQs para GEO:
+1. Toma preguntas REALES de las reseñas de tus clientes
+2. Revisa los "People Also Ask" de Google para tu categoría
+3. Analiza qué preguntan en Reddit, Yahoo Answers, foros del nicho
+4. Responde de forma directa, densa y con datos cuando sea posible
+
+Ejemplo de FAQ bien construida para GEO:
+
+Q: "¿Cuánto tiempo tarda en verse resultados con proteína whey?"
+A (mala): "Los resultados varían según cada persona y su rutina."
+A (buena para GEO): "Con consumo consistente de 25-30g de proteína whey post-entrenamiento y un déficit calórico o superávit controlado, los primeros cambios en composición corporal se observan entre 4 y 8 semanas, según estudios de Journal of Sports Science 2024."
+
+La diferencia es enorme. La segunda respuesta tiene datos, cita una fuente y es directamente extraíble por un LLM.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Qué es el Schema Markup?",
+        options: [
+          "Un tipo de anuncio pagado en Google",
+          "Código que le comunica a los motores de búsqueda y LLMs el tipo de contenido de tu página",
+          "Una herramienta de análisis de keywords",
+          "Un plugin de Shopify para acelerar tiendas",
+        ],
+        correct: 1,
+      },
+      {
+        q: "¿Cuál es el formato de Schema más utilizado hoy?",
+        options: ["XML", "CSV", "JSON-LD", "HTML tables"],
+        correct: 2,
+      },
+      {
+        q: "¿Por qué el FAQ Schema es especialmente poderoso para GEO?",
+        options: [
+          "Porque mejora la velocidad del sitio",
+          "Porque los LLMs están entrenados en formato Q&A y extraen directamente de él",
+          "Porque Google lo premia con posición #1",
+          "Porque reduce el bounce rate",
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  {
+    id: 6,
+    title: "Autoridad Off-site",
+    subtitle: "Más allá de tu sitio web",
+    icon: "🌐",
+    color: "#14b8a6",
+    duration: "20 min",
+    sections: [
+      {
+        heading: "Por qué la IA confía más en lo que dicen OTROS de ti",
+        body: `Este es uno de los hallazgos más importantes del GEO y también el más contraintuitivo: el contenido que MENOS controlas tiene MÁS peso para los LLMs.
+
+La jerarquía de confianza para los modelos de IA (de más a menos peso):
+1. Reseñas de usuarios reales (UGC) — el más pesado
+2. Menciones en medios y blogs de terceros
+3. Comentarios en foros y comunidades (Reddit, etc.)
+4. Contenido de influencers y creadores
+5. Contenido propio de la marca — el de menor peso
+
+¿Por qué? Los LLMs fueron entrenados con datos de internet donde el consenso de muchas personas independientes es más confiable que lo que una empresa dice de sí misma. Es exactamente la misma lógica que usamos los humanos.
+
+Implicación para tus clientes: necesitan una estrategia activa de generación de reseñas y menciones externas.`,
+      },
+      {
+        heading: "Las 5 fuentes de autoridad off-site que más importan",
+        body: `Estas son las palancas que debes activar para tus clientes e-commerce:
+
+1. RESEÑAS EN GOOGLE MY BUSINESS
+Las reseñas de Google son indexadas por prácticamente todos los LLMs. Volumen + recencia + respuestas de la marca = autoridad alta. Meta: mínimo 50 reseñas, rating 4.5+.
+
+2. PRESENCIA EN REDDIT
+Reddit representa el 22.9% de las fuentes citadas por LLMs. Para LATAM, subreddits como r/colombia, r/mexico, r/latinoamerica, y subreddits del nicho son estratégicos.
+Estrategia: participar genuinamente en conversaciones del nicho, no spam.
+
+3. MENCIONES EN MEDIOS DIGITALES
+Un artículo en un blog del nicho que menciona tu marca crea una señal de autoridad que los LLMs captan. Para e-commerce en LATAM: blogs de lifestyle, salud, tecnología o lo que sea relevante al nicho.
+
+4. RESEÑAS EN MARKETPLACES
+Reseñas en Mercado Libre, Amazon.com.co u otros marketplaces donde también venden son indexadas y usadas por IA.
+
+5. PRESENCIA EN DIRECTORIOS DEL NICHO
+Listados en directorios confiables del sector (salud, moda, tecnología, etc.) construyen autoridad de entidad.`,
+      },
+      {
+        heading: "Estrategia de reseñas para e-commerce",
+        body: `Las reseñas son el activo GEO más valioso para e-commerce y también el más descuidado. Aquí el sistema completo:
+
+GENERACIÓN DE RESEÑAS:
+→ Email post-compra a los 7-14 días con link directo a reseña de Google
+→ WhatsApp de seguimiento (muy efectivo en LATAM) preguntando experiencia
+→ Incentivos legales: "Deja tu reseña y obtén X% en tu próxima compra"
+→ QR en empaque del producto que lleva directo a reseñas
+
+CALIDAD DE RESEÑAS:
+→ Animar a los clientes a ser específicos ("describe qué problema resolvió el producto")
+→ Las reseñas con foto tienen 3x más peso para los LLMs
+→ Las reseñas largas y detalladas son más citables que "Excelente producto, 5 estrellas"
+
+RESPONDER RESEÑAS:
+→ Responder TODAS las reseñas (positivas y negativas) demuestra actividad de la marca
+→ Las respuestas a reseñas negativas son especialmente valoradas por los LLMs como señal de confianza
+
+DÓNDE PEDIR RESEÑAS:
+→ Google My Business (prioridad #1)
+→ Perfil de Shopify/tienda si aplica
+→ Trustpilot (especialmente si tienen clientes internacionales)`,
+      },
+      {
+        heading: "Reddit y comunidades: la estrategia sin spam",
+        body: `Reddit es la fuente más citada por Perplexity y tiene peso significativo en otros LLMs. Pero hacerlo mal puede ser contraproducente.
+
+LA REGLA FUNDAMENTAL: Aportar valor primero, mencionar la marca después (si aplica).
+
+Estrategia para tus clientes e-commerce:
+
+PASO 1: Identificar subreddits relevantes
+Para una marca de suplementos: r/fitness, r/colombia, r/nutricion, r/powerlifting
+Para una marca de ropa: r/femalefashionadvice, r/malefashionadvice, r/latinoamerica
+
+PASO 2: Monitorear preguntas del nicho
+Usar herramientas como Subreddit Stats o simplemente hacer búsquedas en Reddit de keywords del nicho.
+
+PASO 3: Responder genuinamente
+Responder preguntas relacionadas al nicho SIN mencionar la marca. Construir credibilidad.
+
+PASO 4: Mencionar la marca cuando sea genuinamente relevante
+Solo cuando alguien pregunta directamente por recomendaciones, y siempre con transparencia ("trabajo con esta marca pero la recomiendo porque...").
+
+Para LATAM: los foros y grupos de Facebook del nicho también son indexados por algunos LLMs. No ignore esta plataforma para mercados latinoamericanos.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Cuál tipo de contenido tiene MÁS peso para los LLMs según el GEO?",
+        options: [
+          "El contenido propio de la marca",
+          "Los anuncios pagados",
+          "Las reseñas de usuarios reales (UGC)",
+          "El blog de la empresa",
+        ],
+        correct: 2,
+      },
+      {
+        q: "¿Qué porcentaje de las fuentes citadas por LLMs proviene de Reddit?",
+        options: ["5%", "22.9%", "45%", "60%"],
+        correct: 1,
+      },
+      {
+        q: "¿Cuál es la regla fundamental para la estrategia en Reddit?",
+        options: [
+          "Publicar el mayor número posible de posts sobre la marca",
+          "Aportar valor primero, mencionar la marca después si es genuinamente relevante",
+          "Crear múltiples cuentas para más visibilidad",
+          "Solo publicar en días específicos de la semana",
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  {
+    id: 7,
+    title: "Medición y Métricas GEO",
+    subtitle: "Share of Model y herramientas",
+    icon: "📊",
+    color: "#8b5cf6",
+    duration: "18 min",
+    sections: [
+      {
+        heading: "El problema de medir GEO",
+        body: `La medición es el mayor reto del GEO en 2026. Los marketers que llevan años con Google Analytics tienen dashboards perfectamente configurados para SEO. Para GEO, esa infraestructura de medición simplemente no existe de la misma forma.
+
+Los LLMs no envían tráfico de la misma manera que Google. Cuando alguien hace una búsqueda en ChatGPT y ve tu marca recomendada, puede:
+a) Ir directamente a tu sitio (tráfico directo, no atribuido a IA)
+b) Buscar tu marca en Google después (tráfico de búsqueda de marca)
+c) Comprarte en otra plataforma donde también vendes
+d) Recordarte y comprarte días después
+
+Esto hace que el GEO sea parcialmente invisible en analytics tradicionales — pero no por eso deja de tener impacto real en ventas.`,
+      },
+      {
+        heading: "Cómo medir Share of Model manualmente",
+        body: `Mientras las herramientas de medición automática maduran, el método manual es efectivo y gratis:
+
+PASO 1: Define tus queries de prueba (10-20 queries)
+Construye una lista de preguntas que tu cliente ideal le haría a una IA sobre tu nicho:
+→ "¿Cuál es la mejor [producto] para [caso de uso]?"
+→ "Compara [tu marca] vs [competidor]"
+→ "¿Dónde comprar [producto] en [país]?"
+→ "¿Es confiable [tu marca]?"
+
+PASO 2: Ejecuta esas queries en 3-4 plataformas
+→ ChatGPT (versión con navegación)
+→ Perplexity
+→ Google con AI Overviews activado
+→ Gemini
+
+PASO 3: Documenta resultados
+→ ¿Tu marca aparece? ✅/❌
+→ ¿En qué posición de la respuesta?
+→ ¿Cómo te describe la IA?
+→ ¿Qué fuentes cita?
+
+PASO 4: Calcula tu SoM
+(Queries donde apareces / Total de queries) × 100 = Share of Model %
+
+PASO 5: Repite mensualmente
+Compara mes a mes para ver evolución. Esto es tu KPI principal de GEO.`,
+      },
+      {
+        heading: "Herramientas de medición GEO disponibles",
+        body: `El ecosistema de herramientas está creciendo rápido. Las más relevantes hoy:
+
+HERRAMIENTAS GRATUITAS O FREEMIUM:
+
+Geoptie (geoptie.com)
+→ Audit GEO gratuito de tu sitio
+→ Detecta problemas de visibilidad en IA
+→ Recomendaciones específicas de mejora
+
+AI Brand Monitor (gratuito básico)
+→ Rastrea menciones de tu marca en respuestas de LLMs
+→ Alertas cuando tu marca aparece o desaparece de respuestas
+
+Google Search Console
+→ Aunque es para SEO, las AI Overviews de Google sí se rastrean parcialmente aquí
+→ Busca queries donde apareces en "AI Overview" en los informes
+
+HERRAMIENTAS DE PAGO (para cuando escales el servicio):
+
+Brandwatch AI
+→ Monitoreo completo de menciones en IA y web
+
+Semrush AI Toolkit
+→ Integrado con su suite SEO, incluye tracking de visibilidad en AI Overviews
+
+METODOLOGÍA RÁPIDA CON SHEETS:
+Crea un Google Sheet simple con tus queries de prueba, ejecútalas semanalmente en los 3-4 motores y documenta. Es el 80% de lo que necesitas para empezar.`,
+      },
+      {
+        heading: "Métricas secundarias que complementan el SoM",
+        body: `Además del Share of Model, estas métricas te dan una imagen más completa:
+
+📈 BRANDED SEARCH VOLUME
+Si tu GEO está funcionando, más personas buscarán tu marca directamente en Google. Un aumento en búsquedas de marca (trackeable en Google Search Console) es un proxy de visibilidad en IA.
+
+🔗 TRÁFICO DIRECTO
+Las personas que te vieron recomendados en ChatGPT suelen ir directo a tu sitio escribiendo la URL. Un aumento sostenido en tráfico directo puede indicar impacto GEO.
+
+⭐ CALIDAD DE RESEÑAS (texto)
+¿Están los clientes mencionando que te "encontraron a través de la IA" o "ChatGPT me lo recomendó"? Esto es evidencia directa de impacto GEO.
+
+💰 TICKET PROMEDIO DE PEDIDO
+Recuerda: compradores que llegan por IA tienen 30% más AOV (Average Order Value). Si el AOV sube sin cambios en precios o mix de productos, el GEO está atrayendo un perfil de comprador de mayor calidad.
+
+📊 INFORME MENSUAL PARA CLIENTES:
+Combina SoM + branded search + tráfico directo + AOV en un reporte simple. Es diferenciador frente a otros freelancers que solo reportan rankings SEO.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Por qué medir el impacto de GEO es más difícil que medir SEO?",
+        options: [
+          "Porque GEO no tiene ningún impacto real",
+          "Porque los LLMs no envían tráfico claramente atribuido, puede llegar como directo o búsqueda de marca",
+          "Porque Google Analytics no existe",
+          "Porque los clientes no compran desde IA",
+        ],
+        correct: 1,
+      },
+      {
+        q: "¿Cuál es el primer paso para medir Share of Model manualmente?",
+        options: [
+          "Instalar Semrush",
+          "Crear un blog",
+          "Definir una lista de 10-20 queries que tu cliente ideal le haría a una IA",
+          "Pedir más reseñas en Google",
+        ],
+        correct: 2,
+      },
+      {
+        q: "¿Qué métrica proxy indica que el GEO está funcionando sin medición directa?",
+        options: [
+          "Aumento en número de páginas del sitio",
+          "Aumento en branded search volume en Google Search Console",
+          "Reducción del precio del producto",
+          "Más followers en Instagram",
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  {
+    id: 8,
+    title: "GEO para E-commerce",
+    subtitle: "Aplicación práctica con clientes",
+    icon: "🛒",
+    color: "#ef4444",
+    duration: "30 min",
+    sections: [
+      {
+        heading: "El audit GEO: tu primer entregable para clientes",
+        body: `Como freelancer, puedes monetizar GEO desde el primer día ofreciendo un Audit GEO como servicio de entrada. Es similar a los audits CRO que ya haces.
+
+ESTRUCTURA DEL AUDIT GEO (entregable en HTML o PDF):
+
+SECCIÓN 1: Visibilidad Actual en IA
+→ Resultados de 10-15 queries en ChatGPT, Perplexity y Gemini
+→ Share of Model actual
+→ Cómo describe la IA a la marca (¿bien? ¿mal? ¿no aparece?)
+
+SECCIÓN 2: Estado del Contenido
+→ ¿Las fichas de producto son citables?
+→ ¿Existe sección FAQ con schema?
+→ ¿El contenido tiene estadísticas y fuentes?
+
+SECCIÓN 3: Datos Estructurados
+→ ¿Existe schema markup? ¿Está bien implementado?
+→ ¿Hay errores en el schema? (verificar con Google Rich Results Test)
+
+SECCIÓN 4: Autoridad Off-site
+→ Número y calidad de reseñas en Google
+→ Menciones en medios o foros
+→ Presencia en Reddit u otras comunidades
+
+SECCIÓN 5: Plan de Acción
+→ Prioridades 1, 2 y 3 con estimado de tiempo e impacto
+
+Precio sugerido para el audit: $150-300 USD — puedes hacerlo en 3-5 horas con la plantilla correcta.`,
+      },
+      {
+        heading: "Optimización de fichas de producto para Shopify",
+        body: `Esta es la acción de mayor impacto inmediato para e-commerce. La mayoría de fichas de producto en Shopify están escritas para humanos pero son invisibles para la IA.
+
+FICHA DE PRODUCTO OPTIMIZADA PARA GEO:
+
+TÍTULO:
+❌ "Proteína Chocolate 1kg" 
+✅ "Proteína Whey Isolate Sabor Chocolate 1kg — 27g de proteína por porción, sin azúcar"
+→ Incluye especificaciones técnicas clave que la IA busca
+
+DESCRIPCIÓN PRINCIPAL (300-500 palabras):
+→ Primeras 2 oraciones: beneficio principal + diferenciador con datos
+→ Párrafo 2: especificaciones técnicas detalladas
+→ Párrafo 3: casos de uso específicos ("ideal para quien busca X porque Y")
+→ Párrafo 4: comparación implícita con alternativas genéricas
+→ Párrafo 5: cómo usar el producto (esto es muy citable por IA)
+
+SECCIÓN DE ESPECIFICACIONES (tabla estructurada):
+→ Todos los datos en tabla HTML, no en imagen
+→ Ingredientes, dimensiones, materiales, certificaciones
+
+SECCIÓN FAQ (5-8 preguntas):
+→ "¿Para quién es este producto?"
+→ "¿Cómo se diferencia de [alternativa común]?"
+→ "¿Cuáles son los resultados esperados y en qué tiempo?"
+→ "¿Tiene [certificación / característica que preguntan]?"
+
+RESEÑAS VISIBLES Y DETALLADAS:
+→ Mostrar reseñas largas y específicas, no solo rating`,
+      },
+      {
+        heading: "Estrategia de contenido de categoría",
+        body: `Las páginas de categoría son las más subestimadas en GEO para e-commerce. Cuando alguien le pregunta a una IA "¿dónde comprar ropa deportiva de calidad en Colombia?", la IA busca páginas de categoría bien construidas.
+
+PÁGINA DE CATEGORÍA OPTIMIZADA PARA GEO:
+
+H1: "[Categoría] — [Beneficio principal] para [Audiencia]"
+Ejemplo: "Suplementos Deportivos Premium — Alta Pureza para Atletas Colombianos"
+
+INTRODUCCIÓN (150-200 palabras):
+→ Qué encontrarás en esta categoría
+→ Por qué esta marca es la opción correcta para este segmento (con datos)
+→ Rango de precios
+
+GUÍA DE COMPRA (sección educativa):
+Esta es la clave. Agrega una sección de 400-600 palabras que responda:
+→ "¿Cómo elegir el mejor [producto de esta categoría]?"
+→ "¿Qué factores considerar al comprar [producto]?"
+→ "¿Cuánto debería costar un buen [producto]?"
+
+COMPARATIVA DE PRODUCTOS (tabla):
+→ 4-6 productos de la categoría comparados en tabla
+→ Los LLMs extraen tablas de comparación con alta frecuencia
+
+FAQ DE CATEGORÍA:
+→ Preguntas sobre la categoría, no solo el producto específico`,
+      },
+      {
+        heading: "Tu propuesta de servicio GEO como freelancer",
+        body: `Con todo lo aprendido, puedes estructurar GEO como servicio con tres niveles:
+
+🥉 PAQUETE GEO STARTER — $350 USD
+→ Audit GEO completo (informe de visibilidad actual)
+→ Optimización de 5 fichas de producto para citación por IA
+→ Implementación de FAQ Schema en páginas clave
+→ Guía de estrategia de reseñas (entregable escrito)
+→ Reporte de SoM inicial
+
+🥈 PAQUETE GEO GROWTH — $750 USD
+Todo lo anterior +
+→ Optimización de 3 páginas de categoría
+→ Creación de 2 guías educativas del nicho
+→ Configuración de Product + Organization Schema completo
+→ Plan de contenido off-site (Reddit, reseñas, menciones)
+→ Reporte mensual de SoM por 3 meses
+
+🥇 PAQUETE GEO PREMIUM — $1,500 USD
+Todo lo anterior +
+→ Auditoría y optimización completa del catálogo
+→ Estrategia de contenido editorial (6 artículos/guías)
+→ Ejecución de estrategia off-site (3 meses)
+→ Seguimiento mensual con reportes detallados
+→ Integración GEO + Meta Ads (audiencias de retargeting basadas en visitantes IA)
+
+DIFERENCIADOR: Eres uno de los pocos freelancers en LATAM ofreciendo GEO. Esto justifica tarifas premium frente a quienes solo ofrecen SEO tradicional.`,
+      },
+    ],
+    quiz: [
+      {
+        q: "¿Cuál es el precio sugerido para un Audit GEO inicial con clientes?",
+        options: ["$20-50 USD", "$150-300 USD", "$2,000-5,000 USD", "Gratis siempre"],
+        correct: 1,
+      },
+      {
+        q: "¿Qué elemento de la ficha de producto tiene mayor impacto inmediato en GEO?",
+        options: [
+          "Las imágenes de alta resolución",
+          "El color del botón de compra",
+          "La sección FAQ con preguntas reales y respuestas densas en datos",
+          "El número de variantes del producto",
+        ],
+        correct: 2,
+      },
+      {
+        q: "¿Qué hace único al servicio GEO para diferenciarte como freelancer en LATAM?",
+        options: [
+          "Nada, todos los freelancers ya lo ofrecen",
+          "Que es más barato que SEO tradicional",
+          "Que eres uno de los pocos en LATAM ofreciéndolo, justificando tarifas premium",
+          "Que no requiere ningún conocimiento técnico",
+        ],
+        correct: 2,
+      },
+    ],
+  },
+];
+
+const totalModules = MODULES.length;
+
+export default function GEOAcademy() {
+  const [view, setView] = useState("dashboard");
+  const [activeModule, setActiveModule] = useState(null);
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const [quizMode, setQuizMode] = useState(false);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [completed, setCompleted] = useState({});
+  const [scores, setScores] = useState({});
+
+  useEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = `
+      @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: #0a0a0a; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+    `;
+    document.head.appendChild(style);
+    return () => document.head.removeChild(style);
+  }, []);
+
+  const completedCount = Object.keys(completed).length;
+  const progress = Math.round((completedCount / totalModules) * 100);
+
+  function openModule(mod) {
+    setActiveModule(mod);
+    setSectionIndex(0);
+    setQuizMode(false);
+    setQuizAnswers({});
+    setQuizSubmitted(false);
+    setView("module");
+  }
+
+  function handleAnswer(qi, ai) {
+    if (!quizSubmitted) setQuizAnswers((p) => ({ ...p, [qi]: ai }));
+  }
+
+  function submitQuiz() {
+    setQuizSubmitted(true);
+    const correct = activeModule.quiz.filter((q, i) => quizAnswers[i] === q.correct).length;
+    const score = Math.round((correct / activeModule.quiz.length) * 100);
+    setScores((p) => ({ ...p, [activeModule.id]: score }));
+    if (score >= 67) setCompleted((p) => ({ ...p, [activeModule.id]: true }));
+  }
+
+  const containerStyle = {
+    fontFamily: "'DM Sans', sans-serif",
+    background: "#0a0a0a",
+    minHeight: "100vh",
+    color: "#e8e8e8",
+  };
+
+  if (view === "module" && activeModule) {
+    const section = activeModule.sections[sectionIndex];
+    const isLastSection = sectionIndex === activeModule.sections.length - 1;
+    const modColor = activeModule.color;
+
+    if (quizMode) {
+      return (
+        <div style={containerStyle}>
+          <div style={{ maxWidth: 720, margin: "0 auto", padding: "24px 20px" }}>
+            <button
+              onClick={() => setView("dashboard")}
+              style={{ background: "none", border: "none", color: "#666", cursor: "pointer", fontSize: 13, marginBottom: 24, display: "flex", alignItems: "center", gap: 6 }}
+            >
+              ← Volver al dashboard
+            </button>
+
+            <div style={{ marginBottom: 32 }}>
+              <div style={{ fontSize: 12, color: modColor, fontFamily: "'Syne', sans-serif", fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
+                Quiz — Módulo {activeModule.id}
+              </div>
+              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 26, fontWeight: 800, color: "#fff" }}>
+                {activeModule.title}
+              </h2>
+            </div>
+
+            {quizSubmitted && (
+              <div style={{
+                background: scores[activeModule.id] >= 67 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)",
+                border: `1px solid ${scores[activeModule.id] >= 67 ? "#10b981" : "#ef4444"}`,
+                borderRadius: 12, padding: "16px 20px", marginBottom: 28, textAlign: "center"
+              }}>
+                <div style={{ fontSize: 32, fontFamily: "'Syne', sans-serif", fontWeight: 800, color: scores[activeModule.id] >= 67 ? "#10b981" : "#ef4444" }}>
+                  {scores[activeModule.id]}%
+                </div>
+                <div style={{ fontSize: 14, color: "#aaa", marginTop: 4 }}>
+                  {scores[activeModule.id] >= 67 ? "✅ Módulo completado" : "Intenta de nuevo para completar el módulo"}
+                </div>
+              </div>
+            )}
+
+            {activeModule.quiz.map((q, qi) => {
+              const isCorrect = quizSubmitted && quizAnswers[qi] === q.correct;
+              const isWrong = quizSubmitted && quizAnswers[qi] !== undefined && quizAnswers[qi] !== q.correct;
+              return (
+                <div key={qi} style={{ marginBottom: 28 }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "#fff", marginBottom: 14, lineHeight: 1.5 }}>
+                    {qi + 1}. {q.q}
+                  </div>
+                  {q.options.map((opt, oi) => {
+                    let bg = "#141414";
+                    let border = "1px solid #222";
+                    let col = "#ccc";
+                    if (quizAnswers[qi] === oi && !quizSubmitted) { bg = "#1a1a2e"; border = `1px solid ${modColor}`; col = "#fff"; }
+                    if (quizSubmitted && oi === q.correct) { bg = "rgba(16,185,129,0.15)"; border = "1px solid #10b981"; col = "#10b981"; }
+                    if (quizSubmitted && quizAnswers[qi] === oi && oi !== q.correct) { bg = "rgba(239,68,68,0.1)"; border = "1px solid #ef4444"; col = "#ef4444"; }
+                    return (
+                      <div
+                        key={oi}
+                        onClick={() => handleAnswer(qi, oi)}
+                        style={{ background: bg, border, borderRadius: 8, padding: "12px 16px", marginBottom: 8, cursor: quizSubmitted ? "default" : "pointer", color: col, fontSize: 14, transition: "all 0.15s" }}
+                      >
+                        {String.fromCharCode(65 + oi)}. {opt}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+
+            {!quizSubmitted ? (
+              <button
+                onClick={submitQuiz}
+                disabled={Object.keys(quizAnswers).length < activeModule.quiz.length}
+                style={{
+                  background: Object.keys(quizAnswers).length < activeModule.quiz.length ? "#222" : modColor,
+                  color: Object.keys(quizAnswers).length < activeModule.quiz.length ? "#555" : "#000",
+                  border: "none", borderRadius: 10, padding: "14px 32px",
+                  fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 15, cursor: "pointer", width: "100%"
+                }}
+              >
+                Enviar respuestas
+              </button>
+            ) : (
+              <div style={{ display: "flex", gap: 12 }}>
+                {scores[activeModule.id] < 67 && (
+                  <button
+                    onClick={() => { setQuizAnswers({}); setQuizSubmitted(false); }}
+                    style={{ flex: 1, background: "#1a1a1a", border: "1px solid #333", color: "#ccc", borderRadius: 10, padding: "14px 20px", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}
+                  >
+                    Reintentar
+                  </button>
+                )}
+                <button
+                  onClick={() => setView("dashboard")}
+                  style={{ flex: 1, background: modColor, color: "#000", border: "none", borderRadius: 10, padding: "14px 20px", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}
+                >
+                  {scores[activeModule.id] >= 67 ? "✅ Continuar" : "Volver al dashboard"}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div style={containerStyle}>
+        <div style={{ maxWidth: 720, margin: "0 auto", padding: "24px 20px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+            <button
+              onClick={() => setView("dashboard")}
+              style={{ background: "none", border: "none", color: "#666", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}
+            >
+              ← Dashboard
+            </button>
+            <div style={{ fontSize: 12, color: "#555" }}>
+              {sectionIndex + 1} / {activeModule.sections.length}
+            </div>
+          </div>
+
+          <div style={{ height: 2, background: "#1a1a1a", borderRadius: 1, marginBottom: 32 }}>
+            <div style={{ height: "100%", width: `${((sectionIndex + 1) / activeModule.sections.length) * 100}%`, background: modColor, borderRadius: 1, transition: "width 0.4s" }} />
+          </div>
+
+          <div style={{ marginBottom: 8, fontSize: 12, color: modColor, fontFamily: "'Syne', sans-serif", fontWeight: 700, letterSpacing: 3, textTransform: "uppercase" }}>
+            Módulo {activeModule.id} · {activeModule.icon} {activeModule.title}
+          </div>
+
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 800, color: "#fff", marginBottom: 32, lineHeight: 1.25 }}>
+            {section.heading}
+          </h1>
+
+          <div style={{
+            background: "#111", borderLeft: `3px solid ${modColor}`,
+            borderRadius: "0 12px 12px 0", padding: "28px 28px 28px 24px", lineHeight: 1.9,
+            fontSize: 15, color: "#ccc", whiteSpace: "pre-line"
+          }}>
+            {section.body}
+          </div>
+
+          <div style={{ display: "flex", gap: 12, marginTop: 32 }}>
+            {sectionIndex > 0 && (
+              <button
+                onClick={() => setSectionIndex((p) => p - 1)}
+                style={{ flex: 1, background: "#141414", border: "1px solid #222", color: "#ccc", borderRadius: 10, padding: "14px 20px", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer" }}
+              >
+                ← Anterior
+              </button>
+            )}
+            <button
+              onClick={() => {
+                if (isLastSection) setQuizMode(true);
+                else setSectionIndex((p) => p + 1);
+              }}
+              style={{ flex: 2, background: modColor, color: "#000", border: "none", borderRadius: 10, padding: "14px 20px", fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 14, cursor: "pointer" }}
+            >
+              {isLastSection ? "Ir al Quiz →" : "Siguiente →"}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // DASHBOARD
+  return (
+    <div style={containerStyle}>
+      <div style={{ maxWidth: 800, margin: "0 auto", padding: "32px 20px 60px" }}>
+
+        {/* Header */}
+        <div style={{ marginBottom: 48 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+            <div style={{
+              width: 44, height: 44, borderRadius: 10,
+              background: "linear-gradient(135deg, #f59e0b, #ef4444)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 22
+            }}>🎯</div>
+            <div>
+              <div style={{ fontSize: 10, color: "#f59e0b", fontFamily: "'Syne', sans-serif", fontWeight: 700, letterSpacing: 4, textTransform: "uppercase" }}>
+                GEO Academy
+              </div>
+              <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 22, fontWeight: 800, color: "#fff" }}>
+                Generative Engine Optimization
+              </div>
+            </div>
+          </div>
+
+          <p style={{ fontSize: 14, color: "#666", lineHeight: 1.7, maxWidth: 540 }}>
+            De 0% a 100% en GEO. Aprende a posicionar las marcas de tus clientes en las respuestas de ChatGPT, Perplexity y Gemini.
+          </p>
+        </div>
+
+        {/* Progress bar */}
+        <div style={{ background: "#141414", borderRadius: 12, padding: "20px 24px", marginBottom: 40, border: "1px solid #1e1e1e" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+            <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: "#fff" }}>
+              Tu progreso
+            </span>
+            <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 20, color: "#f59e0b" }}>
+              {progress}%
+            </span>
+          </div>
+          <div style={{ height: 6, background: "#1e1e1e", borderRadius: 3 }}>
+            <div style={{ height: "100%", width: `${progress}%`, background: "linear-gradient(90deg, #f59e0b, #ef4444)", borderRadius: 3, transition: "width 0.6s" }} />
+          </div>
+          <div style={{ marginTop: 10, fontSize: 12, color: "#555" }}>
+            {completedCount} de {totalModules} módulos completados
+          </div>
+        </div>
+
+        {/* Modules grid */}
+        <div style={{ display: "grid", gap: 16 }}>
+          {MODULES.map((mod, idx) => {
+            const isCompleted = completed[mod.id];
+            const score = scores[mod.id];
+            const isLocked = idx > 0 && !completed[MODULES[idx - 1].id];
+
+            return (
+              <div
+                key={mod.id}
+                onClick={() => !isLocked && openModule(mod)}
+                style={{
+                  background: "#111",
+                  border: isCompleted ? `1px solid ${mod.color}33` : "1px solid #1a1a1a",
+                  borderRadius: 14,
+                  padding: "20px 22px",
+                  cursor: isLocked ? "not-allowed" : "pointer",
+                  opacity: isLocked ? 0.45 : 1,
+                  transition: "all 0.2s",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 18,
+                }}
+                onMouseEnter={e => { if (!isLocked) e.currentTarget.style.border = `1px solid ${mod.color}55`; }}
+                onMouseLeave={e => { e.currentTarget.style.border = isCompleted ? `1px solid ${mod.color}33` : "1px solid #1a1a1a"; }}
+              >
+                {/* Icon */}
+                <div style={{
+                  width: 50, height: 50, borderRadius: 12, flexShrink: 0,
+                  background: `${mod.color}18`,
+                  border: `1px solid ${mod.color}30`,
+                  display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22
+                }}>
+                  {isCompleted ? "✅" : mod.icon}
+                </div>
+
+                {/* Content */}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 11, color: mod.color, fontFamily: "'Syne', sans-serif", fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", marginBottom: 3 }}>
+                    Módulo {mod.id} · {mod.duration}
+                  </div>
+                  <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 700, color: "#fff", marginBottom: 2 }}>
+                    {mod.title}
+                  </div>
+                  <div style={{ fontSize: 13, color: "#555" }}>{mod.subtitle}</div>
+                </div>
+
+                {/* Status */}
+                <div style={{ flexShrink: 0, textAlign: "right" }}>
+                  {isLocked && <div style={{ fontSize: 18 }}>🔒</div>}
+                  {!isLocked && !isCompleted && (
+                    <div style={{
+                      background: mod.color, color: "#000", fontSize: 11,
+                      fontFamily: "'Syne', sans-serif", fontWeight: 700, borderRadius: 6,
+                      padding: "5px 12px", whiteSpace: "nowrap"
+                    }}>
+                      Empezar →
+                    </div>
+                  )}
+                  {isCompleted && score !== undefined && (
+                    <div style={{ fontSize: 13, color: mod.color, fontFamily: "'Syne', sans-serif", fontWeight: 700 }}>
+                      {score}% ✓
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer tip */}
+        <div style={{ marginTop: 40, background: "#0f0f0f", border: "1px solid #1a1a1a", borderRadius: 12, padding: "16px 20px" }}>
+          <div style={{ fontSize: 12, color: "#f59e0b", fontFamily: "'Syne', sans-serif", fontWeight: 700, marginBottom: 6 }}>
+            💡 Cómo usar esta plataforma
+          </div>
+          <div style={{ fontSize: 13, color: "#555", lineHeight: 1.7 }}>
+            Completa los módulos en orden. Cada módulo incluye contenido detallado + quiz. Necesitas 67% o más en el quiz para desbloquear el siguiente módulo y marcar el módulo como completado.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
