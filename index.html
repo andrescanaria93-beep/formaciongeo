@@ -1,4 +1,28 @@
-import { useState, useEffect } from "react";
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO Academy — Generative Engine Optimization</title>
+  <meta name="description" content="De 0% a 100% en GEO. Aprende a posicionar marcas en las respuestas de ChatGPT, Perplexity y Gemini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+const { useState, useEffect } = React;
 
 const MODULES = [
   {
@@ -946,7 +970,7 @@ DIFERENCIADOR: Eres uno de los pocos freelancers en LATAM ofreciendo GEO. Esto j
 
 const totalModules = MODULES.length;
 
-export default function GEOAcademy() {
+function GEOAcademy() {
   const [view, setView] = useState("dashboard");
   const [activeModule, setActiveModule] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -1294,3 +1318,9 @@ export default function GEOAcademy() {
     </div>
   );
 }
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(GEOAcademy));
+  </script>
+</body>
+</html>
